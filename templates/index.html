@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>10判定アプリ</title>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</head>
+
+<body>
+    <a href="/" style="text-decoration: none; color: inherit;">
+        <h1>10判定アプリ</h1>
+    </a>
+    <p>下のフォームに4桁の数を入力することで</p>
+    <p>10が作れるかどうかを判定します</p>
+    <form method="POST">
+        <input type="text" name="numbers" placeholder="4桁の数字を入力" value="{{numbers}}" autocomplete="off">
+        <button type="submit">判定する</button>
+    </form>
+
+    {% if numbers %}
+    <p>あなたが入力した数は <strong>{{ numbers }}</strong> です。</p>
+    {% endif %}
+
+    <p>{{ result|safe }}</p>
+
+    {% if formulas %}
+    <button onclick="showFormula()">作り方を見る</button>
+
+    <div id="formula-box" style="display:none; margin-top:10px;">
+        <ul>
+            {% for f in formulas %}
+            <li>{{ f }}</li>
+            {% endfor %}
+        </ul>
+        <button onclick="hideFormula()">作り方を閉じる</button>
+    </div>
+    {% endif %}
+    <p><a href="/about">このアプリについて</a></p>
+
+</body>
+
+</html>
